@@ -10,6 +10,7 @@ cp -r .claude CLAUDE.md scripts  /đường/dẫn/project-của-bạn/
 cd /đường/dẫn/project-của-bạn
 chmod +x .claude/hooks/*.sh scripts/*.sh
 echo ".ai-logs/" >> .gitignore
+echo "*.sh text eol=lf" >> .gitattributes   # giữ LF cho script bash trên Windows
 ```
 Project đã có `CLAUDE.md` hoặc `.claude/settings.json` thì đừng ghi đè — gộp tay,
 hoặc copy riêng `.claude/agents`, `.claude/commands`, `.claude/hooks`, rồi chạy `/onboard`.
