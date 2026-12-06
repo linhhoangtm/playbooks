@@ -1,0 +1,14 @@
+// File trong .claude/ là prompt cho agent và lệnh (có frontmatter), không phải tài liệu đọc.
+// File này THAY cấu hình gốc (không cộng dồn), nên chép lại các quy tắc của .markdownlint-cli2.jsonc,
+// thêm: không bắt dòng đầu là tiêu đề (MD041), cho tiêu đề kết thúc bằng ":" (MD026).
+{
+  "default": true,
+  "MD013": false,
+  "MD033": false,
+  "MD024": { "siblings_only": true },
+  "MD036": false,
+  "MD040": false,
+  "MD010": { "code_blocks": false },
+  "MD041": false,
+  "MD026": false
+}

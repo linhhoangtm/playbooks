@@ -5,6 +5,7 @@ thêm **architect** cho project mới. Không gắn với stack nào: stack, l�
 của từng project nằm trong `CLAUDE.md` của project đó.
 
 ## Cài vào project
+
 ```bash
 cp -r .claude CLAUDE.md scripts  /đường/dẫn/project-của-bạn/
 cd /đường/dẫn/project-của-bạn
@@ -12,6 +13,7 @@ chmod +x .claude/hooks/*.sh scripts/*.sh
 echo ".ai-logs/" >> .gitignore
 echo "*.sh text eol=lf" >> .gitattributes   # giữ LF cho script bash trên Windows
 ```
+
 Project đã có `CLAUDE.md` hoặc `.claude/settings.json` thì đừng ghi đè — gộp tay,
 hoặc copy riêng `.claude/agents`, `.claude/commands`, `.claude/hooks`, rồi chạy `/onboard`.
 
@@ -21,7 +23,7 @@ hoặc copy riêng `.claude/agents`, `.claude/commands`, `.claude/hooks`, rồi 
 ## Chọn luồng theo tình huống
 
 | Tình huống | Chạy gì |
-|---|---|
+| --- | --- |
 | Project **mới**, chưa có code | `/bootstrap docs/PRD.md` (hoặc mô tả ý tưởng) → rồi `/feature` từng mục trong `docs/ROADMAP.md` |
 | Project **có sẵn**, lần đầu dùng bộ agent | `/onboard` một lần → xác nhận "Vùng cấm" → rồi `/feature` hoặc `/bugfix` |
 | Thêm tính năng | `/feature <mô tả + acceptance criteria>` |
@@ -30,6 +32,7 @@ hoặc copy riêng `.claude/agents`, `.claude/commands`, `.claude/hooks`, rồi 
 | Chạy không cần ngồi canh / CI | `./scripts/ai-feature.sh "..."` |
 
 ### Project mới — `/bootstrap`
+
 1. PRD: đọc file có sẵn, hoặc hỏi bạn vài câu rồi viết `docs/PRD.md`. **Dừng cho bạn duyệt.**
 2. `architect` đưa 2–3 phương án stack kèm ưu/nhược theo đúng PRD. **Bạn chốt.**
 3. `architect` ghi ADR, `docs/ARCHITECTURE.md`, `CLAUDE.md`, `.claude/test-paths.txt`,
@@ -41,6 +44,7 @@ hoặc copy riêng `.claude/agents`, `.claude/commands`, `.claude/hooks`, rồi 
 Có bộ Playbooks thì copy `templates/PRD.md`, `ARCHITECTURE.md`, `ADR.md` vào `docs/templates/` trước.
 
 ### Project có sẵn — `/onboard`
+
 - Quét codebase → điền `CLAUDE.md` bằng lệnh, cấu trúc, quy ước **thật** (kèm nguồn).
 - Chạy test/lint một lần → `.claude/baseline.md`. Test fail sẵn không bị đổ cho code mới.
 - Đề xuất "Vùng cấm": file sinh tự động, migration đã chạy, code legacy dễ vỡ.
@@ -56,7 +60,7 @@ nhanh hơn Sonnet nhiều. Nguyên tắc: **Opus cho chỗ cần phán đoán ho
 Sonnet cho việc làm theo chỉ dẫn rõ ràng.**
 
 | Vai | Model | Lý do |
-|---|---|---|
+| --- | --- | --- |
 | architect | opus | Quyết định stack — sai thì cả project sai |
 | planner | opus | Ít token mà ảnh hưởng mọi bước sau |
 | implementer | opus | Viết code chính, chất lượng code quyết định số vòng fix |
@@ -66,6 +70,7 @@ Sonnet cho việc làm theo chỉ dẫn rõ ràng.**
 | Phiên điều phối (`/feature`, `/bugfix`, `/onboard`, `/bootstrap`) | sonnet | Chỉ chuyển kết quả giữa agent nhưng ngốn context lớn — đặt bằng `model:` trong frontmatter của command |
 
 Mẹo:
+
 - Gần chạm giới hạn: tạm đổi `reviewer` sang `sonnet` (sửa `model:` trong file agent),
   giữ `opus` cho planner và implementer.
 - Đổi model một agent: sửa dòng `model:` trong `.claude/agents/<tên>.md`
@@ -73,10 +78,12 @@ Mẹo:
 - Headless: phiên điều phối dùng `ORCH_MODEL` (mặc định `sonnet`).
 
 ## Headless
+
 ```bash
 ./scripts/ai-feature.sh "API GET /orders có phân trang. Criteria: page/size, trả total, size tối đa 100"
 MAX_FIXES=5 ./scripts/ai-feature.sh "..."
 ```
+
 - Chạy planner trước; planner có RISKS chưa rõ thì dừng (exit 2) để bạn bổ sung mô tả.
 - Chỉ coi là đạt khi thấy rõ `TEST_RESULT: PASS` và `VERDICT: APPROVED`.
 - Từ chối chạy khi chưa có commit nào, hoặc working tree còn thay đổi chưa commit (`ALLOW_DIRTY=1` để bỏ qua).
@@ -86,6 +93,7 @@ MAX_FIXES=5 ./scripts/ai-feature.sh "..."
 - Log từng bước nằm trong `.ai-logs/<thời-gian>/`.
 
 ## Cấu trúc
+
 ```
 .claude/
   agents/
@@ -111,6 +119,7 @@ CLAUDE.md           # quy ước project — mọi agent đều đọc
 ```
 
 ## Giới hạn đã biết
+
 - Hook chặn lệnh Bash ghi file của tester theo mẫu (`>`, `sed -i`, `tee`, `cp`, `mv`, `rm`…).
   Cách này chặn được lỗi vô ý, không phải hàng rào tuyệt đối. Reviewer vẫn kiểm diff.
 - Các agent dùng chung working tree, nên đừng chạy hai `/feature` song song trong cùng thư mục.
