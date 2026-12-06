@@ -11,6 +11,7 @@ Tài liệu, hướng dẫn và kinh nghiệm thực tế mình chia sẻ cho b�
 | Dev tự làm sản phẩm từ đầu | [Dùng Claude xây dựng sản phẩm từ ý tưởng](guides/claude-tu-y-tuong-den-san-pham.md) | [Template](templates/README.md) CLAUDE.md, settings.json, ROADMAP · [prompt code với Claude Code](prompts/code-voi-claude-code.md) |
 | Dev / tech lead cần chọn stack | [Chọn kiến trúc](guides/chon-kien-truc-phan-mem.md), [Chọn công nghệ mobile](guides/chon-cong-nghe-mobile-app.md) | [Prompt kiến trúc](prompts/kien-truc.md) · template ARCHITECTURE, ADR |
 | Dev / QA trước khi merge, release | [Dùng Claude để test web và mobile](guides/claude-test-web-mobile.md) | [Prompt test](prompts/test.md) · template báo cáo test, checklist release |
+| Muốn hiểu huấn luyện AI là gì | [Huấn luyện AI: nhập môn](guides/huan-luyen-ai-nhap-mon.md) | Bảng thuật ngữ và 5 câu tự kiểm tra trong chính guide đó |
 | Muốn đóng gói quy trình cho team | [Claude Skill và Plugin](guides/claude-skill-plugin.md) | [Cách dùng skill, plugin thông dụng](guides/claude-skill-plugin-thong-dung.md) |
 
 ## Theo giai đoạn của một sản phẩm
@@ -38,6 +39,7 @@ Tài liệu, hướng dẫn và kinh nghiệm thực tế mình chia sẻ cho b�
 | [Chọn công nghệ làm mobile app](guides/chon-cong-nghe-mobile-app.md) | So sánh Flutter, React Native, Kotlin Multiplatform, Native, .NET MAUI, Capacitor, PWA và gợi ý theo loại app |
 | [Dùng Claude để test web app và mobile app](guides/claude-test-web-mobile.md) | 5 nhóm test case, UI/UX, security, performance, memory, chống bot và tấn công AI, rủi ro bị App Store / Google Play từ chối. Ví dụ Flutter, React Native, Next.js |
 | [Dùng Claude làm prototype cho Designer, BA, PM](guides/claude-lam-prototype.md) | Quy trình 7 bước từ ý tưởng đến prototype, prompt theo vai, test với 5 user, mẫu tài liệu bàn giao cho dev |
+| [Huấn luyện AI: nhập môn](guides/huan-luyen-ai-nhap-mon.md) | Cho người chưa biết gì: AI học thế nào, model và tham số, vòng huấn luyện, dữ liệu và overfitting, các kiểu học, 3 giai đoạn tạo ra LLM, huấn luyện khác dùng AI, hiểu lầm thường gặp |
 | [Claude Skill và Plugin: là gì, khi nào dùng](guides/claude-skill-plugin.md) | So sánh CLAUDE.md, skill, subagent, hook, MCP, plugin; cách tạo skill, plugin, marketplace; giới thiệu skill/plugin nên thử |
 | [Cách dùng các skill và plugin thông dụng](guides/claude-skill-plugin-thong-dung.md) | Cài, lệnh gọi, prompt mẫu cho docx/xlsx/pptx/pdf, frontend-design, commit-commands, feature-dev, code-review, hookify, Superpowers… |
 
