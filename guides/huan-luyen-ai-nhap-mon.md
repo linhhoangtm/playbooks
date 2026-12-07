@@ -43,7 +43,7 @@ Hãy nghĩ tới cách một đứa trẻ học nhận ra con mèo. Không ai đ
 
 Huấn luyện AI cũng như vậy: **cho máy xem thật nhiều ví dụ, để máy đoán, rồi sửa khi máy đoán sai.**
 
-Luật mà máy rút ra không được viết thành câu chữ. Chúng nằm trong hàng triệu đến hàng tỷ con số. Đó chính là **model**.
+Luật mà máy rút ra không được viết thành câu chữ. Chúng nằm trong hàng triệu đến hàng tỷ con số. Đó chính là **model** (mô hình).
 
 ## 2. Model là gì
 
@@ -54,19 +54,19 @@ Luật mà máy rút ra không được viết thành câu chữ. Chúng nằm t
 | Lọc email rác | Nội dung email | Rác / không rác |
 | Nhận diện ảnh | Bức ảnh | "mèo", "chó", "xe máy"… |
 | Dự đoán giá nhà | Diện tích, vị trí, số phòng | Giá dự kiến |
-| AI trò chuyện (LLM) | Đoạn văn bản bạn gõ | Từ tiếp theo, rồi từ tiếp theo nữa… |
+| AI trò chuyện, LLM (mô hình ngôn ngữ lớn) | Đoạn văn bản bạn gõ | Từ tiếp theo, rồi từ tiếp theo nữa… |
 
-Hình dung model như một **bàn trộn âm thanh** có rất nhiều núm vặn. Mỗi núm là một **tham số** (parameter). Vặn các núm khác nhau thì âm thanh ra khác nhau. Huấn luyện là quá trình **tìm vị trí đúng cho từng núm** để đầu ra khớp với mong muốn.
+Mỗi con số đó gọi là một **parameter** (tham số). Parameter quyết định model biến đầu vào thành đầu ra ra sao: cùng một đầu vào, bộ parameter khác nhau sẽ cho kết quả khác nhau. Huấn luyện là quá trình **tìm giá trị đúng cho từng parameter** để đầu ra khớp với mong muốn.
 
-Điểm khác là số núm rất lớn:
+Số parameter thường rất lớn:
 
-- Model lọc email rác đơn giản: vài nghìn đến vài triệu tham số.
-- GPT-3 (2020): 175 tỷ tham số ([nguồn](https://arxiv.org/abs/2005.14165)).
-- Llama 3 lớn nhất (2024): 405 tỷ tham số ([nguồn](https://arxiv.org/abs/2407.21783)).
+- Model lọc email rác đơn giản: vài nghìn đến vài triệu parameter.
+- GPT-3 (2020): 175 tỷ parameter ([nguồn](https://arxiv.org/abs/2005.14165)).
+- Llama 3 lớn nhất (2024): 405 tỷ parameter ([nguồn](https://arxiv.org/abs/2407.21783)).
 
-Không ai vặn tay được hàng tỷ núm. Vì vậy cần một quy trình tự động: **vòng huấn luyện**.
+Không ai chỉnh tay được hàng tỷ parameter. Vì vậy cần một quy trình tự động: **vòng huấn luyện**.
 
-Khi huấn luyện xong, các con số được lưu lại thành một file. Người ta gọi file đó là **model đã huấn luyện**, hay **trọng số** (weights). "Tải model về máy" nghĩa là tải file các con số này.
+Khi huấn luyện xong, các con số được lưu lại thành một file. Người ta gọi file đó là **model đã huấn luyện**, hay **weights** (trọng số). "Tải model về máy" nghĩa là tải file các con số này.
 
 ## 3. Một vòng huấn luyện diễn ra thế nào
 
@@ -76,13 +76,13 @@ Mọi kiểu huấn luyện, từ lọc email đến ChatGPT, đều lặp lại
 flowchart LR
     A["1. Đoán<br/>model đưa ra kết quả"] --> B["2. So với đáp án đúng"]
     B --> C["3. Đo sai bao nhiêu<br/>(loss)"]
-    C --> D["4. Vặn các núm một chút<br/>để lần sau sai ít hơn"]
+    C --> D["4. Cập nhật parameter một chút<br/>để lần sau sai ít hơn"]
     D --> A
 ```
 
 ### Ví dụ: dạy máy đoán giá căn hộ
 
-Giả sử model chỉ có **một núm**: giá mỗi mét vuông, gọi là `a`. Công thức: `giá = a × diện tích`.
+Giả sử model chỉ có **một parameter**: giá mỗi mét vuông, gọi là `a`. Công thức: `giá = a × diện tích`.
 
 Dữ liệu có 3 căn hộ (số liệu giả định):
 
@@ -100,13 +100,13 @@ Máy bắt đầu bằng một con số ngẫu nhiên, rồi chỉnh dần:
 | 2 | 30 | 1,5 / 2,4 / 3,0 tỷ | 0,77 tỷ | Vẫn thấp, tăng tiếp |
 | 3 | 40 | 2,0 / 3,2 / 4,0 tỷ | 0 | Khớp, dừng |
 
-Con số "sai trung bình" chính là **loss**. Mục tiêu của huấn luyện là **làm loss nhỏ nhất có thể**.
+Con số "sai trung bình" chính là **loss** (độ sai, còn gọi là hàm mất mát). Mục tiêu của huấn luyện là **làm loss nhỏ nhất có thể**.
 
 Model thật khác ví dụ này ở ba điểm:
 
-1. **Có hàng tỷ núm, không phải một.** Máy dùng toán (đạo hàm) để tính mỗi núm nên vặn lên hay xuống, và bao nhiêu. Kỹ thuật này gọi là **gradient descent**. Có thể hình dung như người đi xuống núi trong sương mù: không thấy chân núi, nhưng mỗi bước đều chọn hướng dốc xuống.
-2. **Mỗi lần chỉ vặn một chút.** Mức vặn mỗi lần gọi là **learning rate**. Vặn mạnh quá thì nhảy qua đáp án; vặn nhẹ quá thì học rất lâu.
-3. **Lặp hàng triệu lần trên rất nhiều dữ liệu.** Mỗi lần máy xem một nhóm ví dụ (**batch**). Xem hết toàn bộ dữ liệu một lượt gọi là một **epoch**.
+1. **Có hàng tỷ parameter, không phải một.** Máy dùng toán (đạo hàm) để tính mỗi parameter nên tăng hay giảm, và bao nhiêu. Kỹ thuật này gọi là **gradient descent** (giảm dần theo độ dốc). Có thể hình dung như người đi xuống núi trong sương mù: không thấy chân núi, nhưng mỗi bước đều chọn hướng dốc xuống.
+2. **Mỗi lần chỉ cập nhật một chút.** Mức cập nhật mỗi lần gọi là **learning rate** (tốc độ học). Cập nhật mạnh quá thì nhảy qua đáp án; cập nhật nhẹ quá thì học rất lâu.
+3. **Lặp hàng triệu lần trên rất nhiều dữ liệu.** Mỗi lần máy xem một nhóm ví dụ, gọi là **batch** (lô). Xem hết toàn bộ dữ liệu một lượt gọi là một **epoch** (lượt học).
 
 ## 4. Ba nguyên liệu: dữ liệu, model, máy tính
 
@@ -144,7 +144,7 @@ Phần lớn công sức huấn luyện là tìm điểm cân bằng giữa hai 
 
 ### Model: kiến trúc
 
-**Kiến trúc** là "khung" của model: các núm được nối với nhau thế nào. Bạn chỉ cần biết ba tên:
+**Kiến trúc** là "khung" của model: các parameter được sắp xếp thành các lớp tính toán và nối với nhau thế nào. Bạn chỉ cần biết ba tên:
 
 - **Mạng nơ-ron (neural network):** nhiều lớp phép tính chồng lên nhau, lấy cảm hứng (rất lỏng lẻo) từ cách nơ-ron trong não truyền tín hiệu.
 - **Học sâu (deep learning):** mạng nơ-ron có rất nhiều lớp.
@@ -152,7 +152,7 @@ Phần lớn công sức huấn luyện là tìm điểm cân bằng giữa hai 
 
 ### Máy tính: vì sao cần GPU
 
-Huấn luyện là làm **rất nhiều phép nhân đơn giản** lặp đi lặp lại. GPU (card đồ hoạ) có hàng nghìn lõi nhỏ làm phép nhân **song song**, nên nhanh hơn CPU hàng chục đến hàng trăm lần cho loại việc này.
+Huấn luyện là làm **rất nhiều phép nhân đơn giản** lặp đi lặp lại. GPU (bộ xử lý đồ hoạ, nằm trên card đồ hoạ) có hàng nghìn lõi nhỏ làm phép nhân **song song**, nên nhanh hơn CPU hàng chục đến hàng trăm lần cho loại việc này.
 
 | Việc | Cần bao nhiêu máy (ước lượng) |
 | --- | --- |
@@ -179,7 +179,7 @@ Kiểu **tự giám sát** là chìa khoá của AI trò chuyện. Gán nhãn h�
 
 Các AI trò chuyện như ChatGPT, Claude, Gemini là **mô hình ngôn ngữ lớn** (Large Language Model, **LLM**). Về cốt lõi, LLM chỉ làm một việc: **đoán phần tiếp theo của văn bản**, từng mảnh một.
 
-Mỗi mảnh gọi là một **token**: có thể là một từ, một phần của từ hoặc một dấu câu. Câu trả lời dài bạn thấy là kết quả của việc đoán token tiếp theo hàng trăm, hàng nghìn lần liên tiếp.
+Mỗi mảnh gọi là một **token** (mảnh văn bản): có thể là một từ, một phần của từ hoặc một dấu câu. Câu trả lời dài bạn thấy là kết quả của việc đoán token tiếp theo hàng trăm, hàng nghìn lần liên tiếp.
 
 Để có một LLM dùng được, cần ba giai đoạn. Có thể so sánh với việc đào tạo một nhân viên mới:
 
@@ -194,9 +194,9 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | **1. Pre-training** (huấn luyện trước) | Nhân viên đọc hết thư viện trước khi đi làm | Đoán từ tiếp theo trên khối văn bản khổng lồ | Hàng nghìn tỷ token: web, sách, code. Llama 3 dùng khoảng 15 nghìn tỷ token ([nguồn](https://arxiv.org/abs/2407.21783)) | Biết rất rộng, nhưng chỉ biết "viết tiếp". Hỏi một câu, nó có thể viết thêm câu hỏi khác thay vì trả lời |
 | **2. Fine-tuning** (tinh chỉnh, học việc) | Được người hướng dẫn chỉ mẫu: hỏi thế này thì đáp thế kia | Học từ các cặp câu hỏi và câu trả lời mẫu do người viết | Hàng chục nghìn đến hàng triệu ví dụ chất lượng cao | Biết trả lời theo dạng hội thoại, làm theo yêu cầu |
-| **3. Alignment** (căn chỉnh) | Được sếp góp ý: câu này tốt hơn câu kia | Người chấm so sánh các câu trả lời; model học ưu tiên câu được chọn (RLHF). Có thể dùng AI chấm theo bộ nguyên tắc (ví dụ Constitutional AI của Anthropic) | Các cặp "câu tốt hơn / câu kém hơn" | Trả lời hữu ích hơn, trung thực hơn, từ chối việc nguy hiểm |
+| **3. Alignment** (căn chỉnh) | Được sếp góp ý: câu này tốt hơn câu kia | Người chấm so sánh các câu trả lời; model học ưu tiên câu được chọn (RLHF, học tăng cường từ phản hồi của con người). Có thể dùng AI chấm theo bộ nguyên tắc (ví dụ Constitutional AI của Anthropic) | Các cặp "câu tốt hơn / câu kém hơn" | Trả lời hữu ích hơn, trung thực hơn, từ chối việc nguy hiểm |
 
-Giai đoạn 1 tốn nhiều nhất, chiếm phần lớn chi phí và thời gian. Giai đoạn 2 và 3 tốn ít hơn rất nhiều, nhưng tạo ra khác biệt lớn với người dùng. Nghiên cứu InstructGPT của OpenAI cho thấy model 1,3 tỷ tham số đã qua giai đoạn 2 và 3 được người dùng đánh giá cao hơn model GPT-3 175 tỷ tham số chưa qua ([nguồn](https://arxiv.org/abs/2203.02155)).
+Giai đoạn 1 tốn nhiều nhất, chiếm phần lớn chi phí và thời gian. Giai đoạn 2 và 3 tốn ít hơn rất nhiều, nhưng tạo ra khác biệt lớn với người dùng. Nghiên cứu InstructGPT của OpenAI cho thấy model 1,3 tỷ parameter đã qua giai đoạn 2 và 3 được người dùng đánh giá cao hơn model GPT-3 175 tỷ parameter chưa qua ([nguồn](https://arxiv.org/abs/2203.02155)).
 
 ### Hai hệ quả bạn nên biết
 
@@ -207,12 +207,12 @@ Giai đoạn 1 tốn nhiều nhất, chiếm phần lớn chi phí và thời gi
 
 | | Huấn luyện (training) | Dùng (inference) |
 | --- | --- | --- |
-| Việc gì | Chỉnh các núm (tham số) của model | Đưa đầu vào, nhận đầu ra; các núm giữ nguyên |
+| Việc gì | Cập nhật parameter của model | Đưa đầu vào, nhận đầu ra; parameter giữ nguyên |
 | Bao lâu một lần | Một lần, hoặc định kỳ | Mỗi lần bạn hỏi |
 | Chi phí | Rất lớn, trả một lần | Nhỏ cho mỗi lần, nhưng cộng dồn theo lượng dùng |
 | Ai làm | Nhà phát triển model | Bất kỳ ai dùng model |
 
-Khi bạn chat với Claude hay ChatGPT, bạn đang **dùng** model, không **huấn luyện** nó. Các núm không thay đổi trong lúc trò chuyện.
+Khi bạn chat với Claude hay ChatGPT, bạn đang **dùng** model, không **huấn luyện** nó. Parameter không thay đổi trong lúc trò chuyện.
 
 ### Bốn cách làm AI giỏi hơn ở việc của bạn
 
@@ -246,12 +246,12 @@ Nguyên tắc chung: **thử cách rẻ trước, chỉ lên cách đắt hơn k
 | Thuật ngữ | Giải thích một câu | Ví dụ |
 | --- | --- | --- |
 | Model (mô hình) | Hàm biến đầu vào thành đầu ra, gồm rất nhiều con số đã được chỉnh | Model lọc email rác |
-| Tham số (parameter) / trọng số (weights) | Các "núm vặn" bên trong model; huấn luyện là chỉnh chúng | GPT-3 có 175 tỷ tham số |
+| Parameter (tham số) / weights (trọng số) | Các con số bên trong model, được cập nhật khi huấn luyện. Weights là phần lớn parameter, nên hai từ hay được dùng thay nhau | GPT-3 có 175 tỷ parameter |
 | Dữ liệu huấn luyện (training data) | Các ví dụ cho model học | 100.000 email đã gán nhãn |
 | Nhãn (label) | Đáp án đúng đi kèm mỗi ví dụ | "rác" / "không rác" |
 | Loss | Con số đo model sai bao nhiêu; huấn luyện là làm nó nhỏ lại | Sai trung bình 0,77 tỷ trong ví dụ giá nhà |
-| Gradient descent | Cách tự động tìm hướng vặn núm để giảm loss | Đi xuống núi trong sương mù |
-| Learning rate | Mỗi lần vặn núm mạnh hay nhẹ | Vặn mạnh dễ vượt qua đáp án |
+| Gradient descent | Cách tự động tìm hướng cập nhật parameter để giảm loss | Đi xuống núi trong sương mù |
+| Learning rate (tốc độ học) | Mỗi lần cập nhật parameter nhiều hay ít | Cập nhật mạnh quá dễ vượt qua đáp án |
 | Epoch | Model xem hết toàn bộ dữ liệu một lượt | Huấn luyện 3 epoch = xem dữ liệu 3 lần |
 | Batch | Nhóm ví dụ model xem trong một bước | Mỗi bước xem 32 email |
 | Overfitting (học tủ) | Thuộc dữ liệu cũ, kém với dữ liệu mới | Điểm bài tập 99, điểm thi thật 60 |
@@ -272,7 +272,7 @@ Trả lời được 5 câu dưới đây là bạn đã nắm phần nhập mô
 <details>
 <summary>1. Huấn luyện AI khác lập trình truyền thống ở điểm nào?</summary>
 
-Lập trình truyền thống: con người viết luật. Huấn luyện AI: máy tự rút ra luật từ rất nhiều ví dụ có sẵn kết quả. Luật đó được lưu dưới dạng các con số (tham số) trong model.
+Lập trình truyền thống: con người viết luật. Huấn luyện AI: máy tự rút ra luật từ rất nhiều ví dụ có sẵn kết quả. Luật đó được lưu dưới dạng các con số (parameter) trong model.
 
 </details>
 
@@ -293,7 +293,7 @@ Vì LLM học theo kiểu tự giám sát: che phần tiếp theo của văn b�
 <details>
 <summary>4. Bạn chat với AI cả tuần về dự án của mình. Model có được huấn luyện thêm từ cuộc chat đó ngay không?</summary>
 
-Không. Trong lúc chat, model chỉ được dùng (inference), các tham số không đổi. Nhà cung cấp có thể dùng dữ liệu đó cho lần huấn luyện sau, tuỳ chính sách và cài đặt của bạn.
+Không. Trong lúc chat, model chỉ được dùng (inference), parameter không đổi. Nhà cung cấp có thể dùng dữ liệu đó cho lần huấn luyện sau, tuỳ chính sách và cài đặt của bạn.
 
 </details>
 
