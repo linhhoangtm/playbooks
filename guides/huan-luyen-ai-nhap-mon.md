@@ -11,7 +11,7 @@ Tài liệu này dành cho người **chưa biết huấn luyện AI là gì**. 
 - ChatGPT, Claude và các AI trò chuyện khác được tạo ra qua những giai đoạn nào.
 - Khác nhau giữa **huấn luyện** AI và **dùng** AI, và vì sao phần lớn trường hợp không cần tự huấn luyện.
 
-Phần kỹ thuật (các cơ chế huấn luyện, chuẩn bị dữ liệu, đánh giá, chi phí) nằm ở tài liệu **Huấn luyện AI**, đang được viết.
+Phần kỹ thuật (các cơ chế huấn luyện, chuẩn bị dữ liệu, đánh giá, chi phí) nằm ở tài liệu [Huấn luyện AI](huan-luyen-ai.md).
 
 ## Mục lục
 
@@ -160,7 +160,7 @@ Huấn luyện là làm **rất nhiều phép nhân đơn giản** lặp đi l�
 | Tinh chỉnh một model ngôn ngữ cỡ vừa | 1 GPU mạnh, vài giờ đến vài ngày |
 | Huấn luyện từ đầu một LLM lớn | Hàng nghìn đến hàng chục nghìn GPU, nhiều tuần đến nhiều tháng |
 
-Chi phí cụ thể sẽ có trong tài liệu kỹ thuật.
+Cách ước bộ nhớ GPU và chi phí: xem [Huấn luyện AI, chương 7](huan-luyen-ai.md#7-hạ-tầng-và-chi-phí).
 
 ## 5. Các kiểu học chính
 
@@ -227,7 +227,7 @@ Giả sử bạn muốn AI trả lời câu hỏi về sản phẩm của công 
 
 **RAG** (Retrieval-Augmented Generation) nghĩa là trước khi trả lời, hệ thống tìm các đoạn tài liệu liên quan rồi đưa kèm vào câu hỏi cho model. Model không cần "nhớ" tài liệu; nó đọc tài liệu ngay lúc trả lời.
 
-Nguyên tắc chung: **thử cách rẻ trước, chỉ lên cách đắt hơn khi đã đo được là cách rẻ không đủ.** Phần lớn nhu cầu thực tế dừng ở prompt hoặc RAG. Tài liệu kỹ thuật sẽ trình bày chi tiết khi nào nên lên từng bậc.
+Nguyên tắc chung: **thử cách rẻ trước, chỉ lên cách đắt hơn khi đã đo được là cách rẻ không đủ.** Phần lớn nhu cầu thực tế dừng ở prompt hoặc RAG. [Huấn luyện AI](huan-luyen-ai.md#1-có-cần-huấn-luyện-không) trình bày chi tiết khi nào nên lên từng bậc.
 
 ## 8. Hiểu lầm thường gặp
 
